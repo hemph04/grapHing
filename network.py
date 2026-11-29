@@ -4,6 +4,9 @@ import numpy as np
 from matplotlib import pyplot as plt
 from scipy.sparse.linalg import eigsh # Maybe implement self made later.
 
+# TODO: Resolve overlapping nodes.
+# TODO: Resolve issues with disconnected parts. (i.e. multiple 0 eigenvalues)
+
 class Network:
     """Network class for grapHing."""
     def __init__(self, nodeList):
@@ -30,7 +33,7 @@ class Network:
         # Get coords from Fiedler.
         eigenvalues, eigenvectors = eigsh(self._L, k=3, sigma=1e-5, which='LM')
         idx = np.argsort(eigenvalues)
-        self._networkCoords = eigenvectors[:, idx[1:]]
+        self._networkCoords = eigenvectors[:, idx[1:3]]
         
         
         
